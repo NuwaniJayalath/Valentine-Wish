@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #c0392b;
+    --blush: #f4a7b9;
+    --cream: #fff5f5;
+    --deep: #2c0a0a;
+    --gold: #d4a862;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating petals */
+  .petals {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -30px;
+    font-size: 18px;
+    animation: fall linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Main layout */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    text-align: center;
+  }
+
+  /* Top label */
+  .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  /* Heart */
+  .heart-wrap {
+    margin: 0 auto 28px;
+    width: 90px;
+    height: 90px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .heart {
+    width: 100%;
+    height: 100%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+  }
+
+  /* Headline */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  h1 em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  /* Sub text */
+  .sub {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #7a3535;
+    font-style: italic;
+    margin-bottom: 48px;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .vijei {
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  
+  /* Card */
+  .card {
+    background: white;
+    border: 1px solid #f0c8c8;
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: 0 8px 48px rgba(192, 57, 43, 0.08);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(244,167,185,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .card p {
+    font-size: 1.15rem;
+    color: #5a2020;
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .card .author {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 1rem;
+  }
+
+  .pati{
+     opacity: 0;
+    animation: fadeUp 0.8s 1.4s forwards;
+  }
+
+  /* Button */
+  .btn {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 42px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 24px rgba(192,57,43,0.25);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.6s forwards;
+  }
+
+  .btn:hover {
+    background: #a93226;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(192,57,43,0.35);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 56px;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.8s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e8a0a0, transparent);
+  }
+  .divider span { color: var(--rose); font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals" id="petals"></div>
+
+<div class="container">
+  <div class="label">14 · February · 2026</div>
+  
+
+  <div class="heart-wrap">
+    <svg class="heart" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 85 C50 85 5 55 5 28 C5 14 16 5 28 5 C37 5 45 11 50 18 C55 11 63 5 72 5 C84 5 95 14 95 28 C95 55 50 85 50 85Z"
+        fill="#c0392b" opacity="0.15"/>
+      <path d="M50 80 C50 80 8 52 8 28 C8 15 18 8 28 8 C37 8 45 14 50 20 C55 14 63 8 72 8 C82 8 92 15 92 28 C92 52 50 80 50 80Z"
+        fill="#c0392b"/>
+    </svg>
+  </div>
+<div class="vijei">
+  <h1>Happy <em>Valentine's</em><br>Day</h1>
+  <p class="sub">A celebration of love, warmth &amp; togetherness</p>
+<h4><span>Sorry for the late Vijei 😭</h4>
+  </div>
+  <div class="divider"><span>♡</span></div>
+
+  <div class="card">
+    <p>
+      In all the world, there is no heart for me like yours.<br>
+      In all the world, there is no love for you like mine.
+    </p>
+    <div class="author">— Maya Angelou</div>
+  </div>
+<div class="pati">
+ 
+ <h3><span style="font-style: initial; color: #c0392b;" >Love from patiii...❤️‍🩹</span></h3> 
+  
+</div>
+<br><br>
+  <a class="btn" href="#" onclick="showMessage(event)">Send Your Love ♡</a>
+
+  <div class="footer">Made with love &amp; a little magic</div>
+</div>
+
+<script>
+  // Generate petals
+  const petalEl = document.getElementById('petals');
+  const symbols = ['🌹', '❤️', '🌸', '💕', '✿'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (12 + Math.random() * 14) + 'px';
+    petalEl.appendChild(p);
+  }
+
+  function showMessage(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '💌 Sent with Love!';
+    btn.style.background = '#27ae60';
+    setTimeout(() => {
+      btn.textContent = 'Send Your Love ♡';
+      btn.style.background = '';
+      alert("Thank you sweetheart :)");
+    }, 2500);
+  }
+</script> 
+</body>
+</html>
